@@ -66,7 +66,6 @@ class MainFile{
     bank2 : Locator
     submitbtn : Locator
 
-    bankinglogin : Locator
     bankFrame2 : FrameLocator
     bankFrame3 : FrameLocator
 //     form : Locator
@@ -75,9 +74,8 @@ class MainFile{
     subtf : Locator
 
     bankframe4 : FrameLocator
-    amountpg : Locator
-    msgbox : Locator
-    sub2 : Locator
+    bankframe5 : FrameLocator
+    
     sub3 : Locator
 
 // --------------------------------------------------------------------------------------------------------------------------
@@ -152,7 +150,7 @@ class MainFile{
         this.addaddrbtn = page.locator('//*[@id="addAddress"]')
 // ------------------------------------------------------------------------------------------------
 // Selecting address
-        this.radio3 = page.locator('//input[@id="193573"]')
+        this.radio3 = page.locator('//*[@id="193635"]')
 // Proceed
         this.proceedbtn = page.locator('//*[@id="root"]/div[4]/div[3]/button')
 // ------------------------------------------------------------------------------------------------------------
@@ -165,7 +163,7 @@ class MainFile{
         this.proceed2 = page.locator('//*[@id="root"]/section[2]/article/div/form/div[3]/button')
 
 // -----------------------------------------------------------------------------------------------------------------------
-
+// Net-banking select
         this.netbankingpg = page.locator('//*[@id="root"]/section[2]/div[3]/div[1]/b');
 
         this.bankFrame = page.frameLocator('//*[@id="root"]/section[2]/div[3]/iframe')
@@ -176,23 +174,28 @@ class MainFile{
 
         this.submitbtn = this.bankFrame.locator('//*[@id="root"]/div[2]/form/div[2]/button');
 // ---------------------------------------------------------------------------------------------------------------------------------
-
+// Net-banking login
         this.bankFrame2 = page.frameLocator('//*[@id="root"]/section[2]/div[3]/iframe')
-        this.bankinglogin = this.bankFrame2.locator('//*[@id="root"]/div[2]/div/div[1]/b')
+        // this.bankinglogin = this.bankFrame2.locator('//*[@id="root"]/div[2]/div/div[1]/b')
 
-        this.bankFrame3 = page.frameLocator('#root > div.payment_selectBankBlock__6f3ie > div > iframe')
+        this.bankFrame3 = this.bankFrame2.frameLocator('//*[@id="root"]/div[2]/div/iframe')
         // this.form = this.bankFrame3.locator('//*[@id="root"]/section/article/form')
         
-        this.usertf = this.bankFrame3.getByRole('textbox', { name: 'User ID' })
-        this.psdtf = this.bankFrame3.getByRole('textbox', { name: 'Password' })
-        this.subtf = this.bankFrame3.getByRole('button', { name: 'Submit' })
-// ----------------------------------------------------------------------------------------------------------------------
-        this.bankframe4 = page.frameLocator('//*[@id="root"]/div[2]/div/iframe')
+        // User ID
+        this.usertf = this.bankFrame3.locator('//*[@id="User ID"]');
 
-        this.amountpg = this.bankframe4.locator('//*[@id="root"]/section/div[1]/div[1]/b')
-        this.msgbox = this.bankframe4.locator('//*[@id="Transaction Message"]')
-        this.sub2 = this.bankframe4.locator('//*[@id="root"]/section/form/button')
-        this.sub3 = this.bankframe4.locator('//*[@id="root"]/div[2]/div[2]/div/button')
+        // Password
+        this.psdtf = this.bankFrame3.locator('//*[@id="Password"]');
+
+        // Submit
+        this.subtf = this.bankFrame3.locator('button[id="Submit"]');
+// ----------------------------------------------------------------------------------------------------------------------
+// pay amount
+        this.bankframe4 = this.bankFrame3.frameLocator('//*[@id="root"]/section/div[1]/iframe');
+
+        this.bankframe5 = this.bankframe4.frameLocator('//*[@id="root"]/section/article/iframe[1]');
+
+        this.sub3 = this.bankframe5.locator('//*[@id="root"]/div[2]/div[2]/div/button')
 
     }          
 }

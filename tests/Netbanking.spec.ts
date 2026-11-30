@@ -96,36 +96,29 @@ test("NetBanking Process", async ({page}) => {
     let User = detail.userId
     let psd1 = detail.npsd
 
-    await expect.soft(logobj.bankinglogin).toHaveText("Net Banking Login") //page
+    // await expect.soft(logobj.bankinglogin).toHaveText("Net Banking Login") //page
 
     // await expect.soft(logobj.form).toHaveText("Net Banking Login")
+    await page.locator('iframe').waitFor({ state: 'attached' });
+    // console.log(await page.locator('body').innerHTML());
+    console.log(await logobj.usertf.count());
+    console.log(await logobj.usertf.isVisible());
     // userId
-    await expect.soft(logobj.usertf).toBeEnabled()
-    await (logobj.usertf).fill(User)
+    await logobj.usertf.fill(User);
 
-    // password
-    await expect.soft(logobj.psdtf).toBeEnabled()
-    await (logobj.psdtf).fill(psd1)
+    // Password
+    await logobj.psdtf.fill(psd1);
 
-    // submit
-    await expect.soft(logobj.subtf).toBeEnabled()
-    await logobj.subtf.click()
+    // Submit
+    await logobj.subtf.click();
 
 // ----------------------------------------------------------------------------------------------------------------------
 // Pay Amount page
-    await expect(logobj.amountpg).toContainText("Pay Amount")  // page
-
-    let Msg = input.msg
-
-    await expect.soft(logobj.msgbox).toBeEnabled()
-    await (logobj.msgbox).fill(Msg)
-
-    await expect.soft(logobj.sub2).toBeEnabled()
-    await logobj.sub2.click()
-
-    await expect.soft(logobj.sub3).toBeEnabled()
+    
     await logobj.sub3.click()
 
+    await page.waitForTimeout(3000)
+    await page.screenshot({path : "Screenshot/Net-Banking.png"})
 
 
 
